@@ -129,20 +129,17 @@ return {
     event = "VeryLazy",
     dependencies = {
       "lewis6991/gitsigns.nvim",
-      "nvim-tree/nvim-web-devicons",
+      "nvim-mini/mini.icons",
     },
     opts = {
-      -- inactive ウィンドウは非表示にせず、highlight で存在感を落とす
       hide = {
         cursorline = false,
         focused_win = false,
-        only_win = false, -- ウィンドウが1枚だけのときは非表示
+        only_win = false,
       },
       highlight = {
         groups = {
-          -- active: Catppuccin Mocha の Surface0 背景
           InclineNormal = { guibg = "#313244", guifg = "#cdd6f4" },
-          -- inactive: 背景を暗くして前景も落とす
           InclineNormalNC = { guibg = "#1e1e2e", guifg = "#45475a" },
         },
       },
@@ -160,19 +157,18 @@ return {
         end
 
         -- ファイルタイプアイコン
-        local ft_icon, ft_color = require("nvim-web-devicons").get_icon_color(filename)
+        local ft_icon, ft_hl = require("mini.icons").get("file", filename)
 
-        -- 編集中は bold+italic
+        -- 編集状態
         local modified = vim.bo[props.buf].modified
 
         -- inactive 時は前景色を muted にする
         local fg_filename = props.focused and "#cdd6f4" or "#45475a"
-        local fg_icon = props.focused and (ft_color or "#cdd6f4") or "#45475a"
 
-        -- Git diff (gitsigns)
+        -- Git diff
         local function get_git_diff()
           local icons = { added = " ", changed = " ", removed = " " }
-          -- Catppuccin Mocha: green / yellow / red (inactive 時は muted)
+
           local colors = props.focused and { added = "#a6e3a1", changed = "#f9e2af", removed = "#f38ba8" }
             or { added = "#45475a", changed = "#45475a", removed = "#45475a" }
           local signs = vim.b[props.buf].gitsigns_status_dict
@@ -217,7 +213,7 @@ return {
         return {
           get_diagnostics(),
           get_git_diff(),
-          ft_icon and { ft_icon .. " ", guifg = fg_icon } or "",
+          { ft_icon .. " ", group = props.focused and ft_hl or "InclineNormalNC" },
           {
             filename,
             gui = modified and "bold,italic" or "bold",
