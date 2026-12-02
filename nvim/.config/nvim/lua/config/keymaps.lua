@@ -40,3 +40,7 @@ map("i", "<C-b>", "<Left>")
 map("i", "<C-f>", "<Right>")
 map("i", "<C-a>", "<Home>")
 map("i", "<C-e>", "<End>")
+
+-- Bufferline: バッファーの切り替え
+vim.keymap.set("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
+vim.keymap.set("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Previous Buffer" })
