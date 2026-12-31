@@ -2,7 +2,8 @@
 #   フォント
 # ---------------------------------------
 # Nerd Font 対応フォント（アイコン表示に必要）
-font-family = JetBrainsMono Nerd Font
+font-family = UDEV Gothic NF
+# font-family = JetBrainsMono Nerd Font
 
 # ---------------------------------------
 #   テーマ
